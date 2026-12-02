@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Únete a un grupo · Tamao</title>
+<meta name="description" content="Cómo unirte a un grupo de Tamao con un código.">
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main>
+<a class="back" href="../">← Tamao</a>
+<h1>Únete a un grupo</h1>
+<p>Te invitaron a cuidar un Tamao entre amigos. En un grupo de 2 a 4 personas comparten hábitos y una mascota.</p>
+<div class="code" id="codigo" hidden>
+<p>Tu código</p>
+<strong id="codigo-texto"></strong>
+<button type="button" id="copiar">Copiar código</button>
+</div>
+<h2>Cómo unirte</h2>
+<ol>
+  <li>Instala Tamao. Está en una beta privada para Android: pídele a quien te invitó cómo conseguirla.</li>
+  <li>Entra con tu cuenta y crea al menos un hábito.</li>
+  <li>Abre la pestaña <strong>Grupo</strong> › <strong>Unirse con código</strong> y escribe el código.</li>
+  <li>Elige qué hábitos compartes. El grupo ve cuánto cumples cada uno; su nombre, solo si tú quieres.</li>
+</ol>
+<script>
+(function () {
+  var codigo = (new URLSearchParams(location.search).get("codigo") || "").toUpperCase();
+  if (!/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/.test(codigo)) return;
+  document.getElementById("codigo-texto").textContent = codigo;
+  document.getElementById("codigo").hidden = false;
+  var boton = document.getElementById("copiar");
+  if (!navigator.clipboard) { boton.hidden = true; return; }
+  boton.addEventListener("click", function () {
+    navigator.clipboard.writeText(codigo).then(function () { boton.textContent = "Copiado"; });
+  });
+})();
+</script>
+<footer>Tamao · Carlos Espinoza · <a href="mailto:cespinozac05@gmail.com">cespinozac05@gmail.com</a></footer>
+</main>
+</body>
+</html>

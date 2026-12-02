@@ -54,3 +54,9 @@ ul { padding-left: 22px; }
 .card { background: var(--surface); border: 2px solid var(--brown); border-radius: 24px; padding: 4px 22px 12px; margin-top: 20px; }
 .note { font-size: 15px; margin-top: 40px; text-align: center; }
 footer { text-align: center; font-size: 14px; color: var(--muted); margin-top: 48px; }
+
+.code { margin: 20px 0 0; padding: 16px; text-align: center; background: var(--surface); border: 2px solid var(--brown); border-radius: 24px; }
+.code strong { display: block; font: 800 44px/1.1 "Baloo 2", system-ui, sans-serif; letter-spacing: 0.15em; color: var(--brown); }
+.code button { margin-top: 8px; min-height: 44px; padding: 0 20px; border: 2px solid var(--brown); border-radius: 999px; background: var(--orange); color: var(--brown); font: 800 16px "Nunito", system-ui, sans-serif; cursor: pointer; }
+.code button:focus-visible { outline: 3px solid var(--brown); outline-offset: 3px; }
+ol { padding-left: 22px; }
